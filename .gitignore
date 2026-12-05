@@ -222,9 +222,7 @@ __marimo__/
 # Streamlit
 .streamlit/secrets.toml
 
-#Raw and processed datasets
-data/raw/
-data/processed/
+# Dataset directories are tracked; large files are managed with Git LFS.
 
 #Kaggle credentials
 kaggle.json
