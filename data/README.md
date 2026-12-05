@@ -6,24 +6,36 @@ This directory stores the datasets used throughout the project.
 
 ### `raw/`
 
-Contains the original OTTO dataset files obtained from the official dataset source.
+Contains the original OTTO dataset sample used by the notebook.
 
-- Preserve these files without modification.
-- Use them as the source for all preprocessing steps.
+- Preserve the raw JSONL file without modification.
+- Use it as the source for preprocessing.
 - Large files are tracked using Git LFS.
 
 ### `processed/`
 
-Contains datasets produced during data preparation, including cleaned, transformed, aggregated, and feature-engineered data used for analysis and modeling.
+Contains datasets produced during data preparation.
 
-- Generate these files from the raw data through the documented workflow.
-- Keep processing steps reproducible through the project notebook.
-- Track large files using Git LFS as well.
+The notebook writes the session-level feature dataset to:
+
+`data/processed/session_features.csv`
+
+It contains one row per session and the following fields:
+
+- `session_id`
+- `click_count`
+- `cart_count`
+- `order_count`
+- `unique_products`
+- `session_time_span_ms`
+- `converted`
+
+The file is generated in the **Data Preparation** phase of `notebooks/OTTO_Conversion_Analysis.ipynb`. Run that phase to regenerate it from the raw JSONL sample.
 
 ## Data Versioning
 
-Large dataset files are stored with [Git Large File Storage (Git LFS)](https://git-lfs.com/).
+Raw and processed dataset files are intended to be versioned with [Git Large File Storage (Git LFS)](https://git-lfs.com/) where their size requires it.
 
-Install Git LFS and run `git lfs install` before pulling the dataset files. The repository's `.gitattributes` file defines which file types are managed by LFS.
+Install Git LFS and run `git lfs install` before pulling large dataset files. The repository's `.gitattributes` file defines the tracked file patterns.
 
 Do not place credentials, API keys, or other secrets in this directory.
